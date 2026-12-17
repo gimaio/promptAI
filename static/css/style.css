@@ -1,0 +1,433 @@
+:root {
+    --bg: #0b0f19;
+    --panel: #131a2a;
+    --panel-dark: #090d16;
+    --border: #1e293b;
+    --accent: #38bdf8;
+    --plasma: #a855f7;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- DASHBOARD TELEMETRIA --- */
+.telemetry-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+
+.metric-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.progress-bg {
+    background: var(--border);
+    height: 6px;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--plasma));
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* --- LAYOUT PRINCIPALE --- */
+/* 1. Assicura che le due colonne abbiano sempre la stessa altezza totale */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* 2. Trasforma la colonna sinistra in un contenitore flex verticale */
+.chat-section {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.card-title {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- CHAT --- */
+/* 3. Rimuove l'altezza fissa di 450px e fa espandere #chat per riempire lo spazio */
+#chat {
+    flex: 1;
+    min-height: 450px;
+    overflow-y: auto;
+    padding: 14px;
+    background: var(--panel-dark);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+.msg {
+    margin-bottom: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    font-size: 15px;
+}
+
+.msg.user {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.msg.ai {
+    color: #f1f5f9;
+}
+
+#form {
+    display: flex;
+    gap: 8px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px 14px;
+    background: var(--panel-dark);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+button {
+    padding: 10px 18px;
+    background: var(--accent);
+    color: var(--panel-dark);
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    background: #334155;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+#mic-btn {
+    background: var(--success);
+    color: white;
+    font-size: 16px;
+    padding: 10px 14px;
+}
+
+#mic-btn.ascolto {
+    background: var(--danger);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.5; }
+}
+
+.opzioni {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.checkbox-label {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- MATRICE PLASMATICA --- */
+#neural-canvas {
+    width: 100%;
+    height: 235px;
+    background: radial-gradient(circle at center, #13182b 0%, #070a12 100%);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: block;
+}
+
+.status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: var(--border);
+    color: #94a3b8;
+}
+
+.status-badge.active {
+    background: rgba(168, 85, 247, 0.2);
+    color: #d8b4fe;
+    border: 1px solid var(--plasma);
+}
+
+/* --- MEMORIA PERMANENTE --- */
+#lista-memoria {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    height: 175px;
+    overflow-y: auto;
+}
+
+#lista-memoria li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+#lista-memoria li.vuoto {
+    color: var(--muted);
+    font-style: italic;
+    border: none;
+}
+
+.del-btn {
+    background: var(--danger);
+    color: white;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+/* --- SCROLLBAR DARK --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--panel-dark); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .telemetry-bar { grid-template-columns: repeat(2, 1fr); }
+    .main-grid { grid-template-columns: 1fr; }
+}
+
+/* --- MODALITÀ WIDGET COMPATTA (<= 500px) --- */
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+    .telemetry-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    .metric-card {
+        padding: 8px 10px;
+    }
+    .metric-val {
+        font-size: 14px;
+    }
+    .main-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    #neural-canvas {
+        height: 110px;
+    }
+    #chat {
+        height: 240px;
+        font-size: 13px;
+    }
+    #lista-memoria {
+        height: 90px;
+    }
+}
+
+/* --- ALLEGATI IMMAGINI --- */
+#img-btn {
+    background: #334155;
+    color: white;
+    font-size: 16px;
+    padding: 10px 14px;
+}
+
+.preview-box {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 6px;
+    background: var(--panel-dark);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+}
+
+.preview-box.hidden {
+    display: none;
+}
+
+.preview-box img {
+    max-height: 90px;
+    max-width: 180px;
+    border-radius: 4px;
+    display: block;
+}
+
+#remove-img-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger);
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 22px;
+    text-align: center;
+}
+
+.chat-img {
+    max-width: 220px;
+    max-height: 160px;
+    border-radius: 8px;
+    margin-top: 6px;
+    display: block;
+    border: 1px solid var(--border);
+}
+
+/* --- PANNELLO LORA FINE-TUNING --- */
+.lora-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.lora-grid label {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    color: var(--muted);
+    gap: 3px;
+}
+
+.lora-grid input,
+.lora-grid select {
+    background: var(--panel-dark);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.lora-actions {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+}
+
+.lora-actions button {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+#stop-train-btn {
+    background: var(--danger);
+    color: white;
+}
+
+.loss-monitor {
+    background: var(--panel-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.loss-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+#loss-canvas {
+    width: 100%;
+    height: 80px;
+    display: block;
+}
